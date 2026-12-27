@@ -304,6 +304,238 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove('visible'), 2600);
 }
 
+const goalsExerciseNames = {
+  wishmap: 'Моя карта бажань',
+  fiveyears: 'Моє майбутнє через 5 років',
+  dreamgoal: 'Від мрії до мети',
+  steps: 'Маленькі кроки до великої мети',
+  engine: 'Мій мотиваційний двигун',
+  setback: 'Що робити, коли не виходить?',
+  progress: 'Мій прогрес'
+};
+
+document.querySelectorAll('[data-goals-section]').forEach(link => {
+  link.addEventListener('click', () => {
+    const sectionId = link.dataset.goalsSection;
+    document.querySelectorAll('[data-goals-section]').forEach(item => item.classList.toggle('active', item === link));
+    document.querySelectorAll('[data-goals-panel]').forEach(panel => {
+      const active = panel.dataset.goalsPanel === sectionId;
+      panel.hidden = !active;
+      panel.classList.toggle('active', active);
+    });
+  });
+});
+
+document.querySelectorAll('.engine-choice, .alternative-choice, .progress-level').forEach(button => {
+  button.addEventListener('click', () => {
+    if (button.classList.contains('progress-level')) {
+      button.parentElement.querySelectorAll('.progress-level').forEach(item => item.classList.remove('selected'));
+    }
+    button.classList.toggle('selected');
+  });
+});
+
+function getGoalsSelections(exerciseId) {
+  const exercise = document.querySelector(`[data-goals-exercise="${exerciseId}"]`);
+  if (!exercise) return [];
+  const selections = [];
+  exercise.querySelectorAll('.selected[data-goals-choice], .selected[data-progress]').forEach(button => {
+    selections.push(button.dataset.goalsChoice || `${button.dataset.progress}/5`);
+  });
+  return selections;
+}
+
+function collectGoalsAnswers(exerciseId) {
+  const exercise = document.querySelector(`[data-goals-exercise="${exerciseId}"]`);
+  const answers = {};
+  if (!exercise) return answers;
+  exercise.querySelectorAll('textarea, input').forEach(field => {
+    if (field.id) answers[field.id] = field.value;
+  });
+  if (exerciseId === 'steps') {
+    answers.goalSteps = [...exercise.querySelectorAll('.goal-step-row input')].map(input => input.value).filter(Boolean);
+  }
+  return answers;
+}
+
+function restoreGoalsExercise(exerciseId) {
+  const saved = JSON.parse(localStorage.getItem(`goals-${exerciseId}`) || 'null');
+  if (!saved) return;
+  const exercise = document.querySelector(`[data-goals-exercise="${exerciseId}"]`);
+  if (!exercise) return;
+  exercise.querySelectorAll('[data-goals-choice], [data-progress]').forEach(button => {
+    const choice = button.dataset.goalsChoice || `${button.dataset.progress}/5`;
+    button.classList.toggle('selected', (saved.selections || []).includes(choice));
+  });
+  if (exerciseId === 'steps' && saved.answers && saved.answers.goalSteps) {
+    const list = document.getElementById('goal-steps-list');
+    list.innerHTML = '';
+    saved.answers.goalSteps.forEach((value, index) => addGoalStep(value, index + 1));
+  }
+  exercise.querySelectorAll('textarea, input').forEach(field => {
+    if (saved.answers && Object.prototype.hasOwnProperty.call(saved.answers, field.id)) {
+      field.value = saved.answers[field.id];
+    }
+  });
+}
+
+Object.keys(goalsExerciseNames).forEach(restoreGoalsExercise);
+
+document.querySelectorAll('[data-save-goals]').forEach(button => {
+  button.addEventListener('click', () => {
+    const exerciseId = button.dataset.saveGoals;
+    localStorage.setItem(`goals-${exerciseId}`, JSON.stringify({
+      selections: getGoalsSelections(exerciseId),
+      answers: collectGoalsAnswers(exerciseId)
+    }));
+    const status = button.nextElementSibling;
+    status.textContent = 'Вправу збережено на цьому пристрої';
+    setTimeout(() => { status.textContent = ''; }, 3000);
+  });
+});
+
+function addGoalStep(value = '', number) {
+  const list = document.getElementById('goal-steps-list');
+  if (!number) number = list.children.length + 1;
+  if (list.children.length >= 5 && !value) return;
+  const row = document.createElement('div');
+  row.className = 'goal-step-row';
+  row.innerHTML = `<span class="goal-step-number">${number}</span><input type="text" aria-label="Крок ${number}" placeholder="Наприклад, знайти два джерела"><button type="button" class="goal-step-remove" aria-label="Видалити крок">×</button>`;
+  row.querySelector('input').value = value;
+  row.querySelector('.goal-step-remove').addEventListener('click', () => {
+    row.remove();
+    renumberGoalSteps();
+  });
+  list.appendChild(row);
+  renumberGoalSteps();
+}
+
+function renumberGoalSteps() {
+  [...document.querySelectorAll('#goal-steps-list .goal-step-row')].forEach((row, index) => {
+    row.querySelector('.goal-step-number').textContent = index + 1;
+    row.querySelector('input').setAttribute('aria-label', `Крок ${index + 1}`);
+  });
+}
+
+if (!document.querySelector('#goal-steps-list').children.length) {
+  addGoalStep();
+  addGoalStep();
+  addGoalStep();
+}
+document.getElementById('add-goal-step').addEventListener('click', () => addGoalStep());
+
+document.getElementById('build-goal').addEventListener('click', () => {
+  const dream = document.getElementById('dream-text').value.trim();
+  const result = document.getElementById('goal-result').value.trim();
+  const why = document.getElementById('goal-why').value.trim();
+  const date = document.getElementById('goal-date').value.trim();
+  const preview = document.getElementById('goal-preview');
+  if (!dream && !result) {
+    preview.textContent = 'Спочатку допиши мрію або конкретний результат — і з’явиться формулювання.';
+    return;
+  }
+  preview.textContent = `Я хочу ${dream ? dream.toLowerCase().replace(/^я хочу\s*/, '').replace(/[.!]+$/, '') : 'рухатися до бажаної мети'}, і цей крок буде видно через: ${result || 'конкретний перевіряний результат'}${date ? `. Термін для першого етапу: ${date}` : ''}${why ? `. Це важливо, тому що ${why.toLowerCase()}` : ''}.`;
+});
+
+function renderGoalsResults() {
+  const output = document.getElementById('goals-results-output');
+  let hasContent = false;
+  let html = '';
+
+  Object.entries(goalsExerciseNames).forEach(([exerciseId, title]) => {
+    const saved = JSON.parse(localStorage.getItem(`goals-${exerciseId}`) || 'null');
+    if (!saved) return;
+    const selections = saved.selections || [];
+    const answers = saved.answers || {};
+    const answerValues = Object.values(answers).filter(value => Array.isArray(value) ? value.length : value && value.trim());
+    if (!selections.length && !answerValues.length) return;
+    hasContent = true;
+    html += `<h5>${title}</h5>`;
+    if (selections.length) html += `<p><strong>Позначено:</strong> ${selections.map(value => escapeKnowHtml(value)).join(', ')}</p>`;
+    Object.entries(answers).forEach(([fieldId, value]) => {
+      if (Array.isArray(value)) {
+        if (value.length) html += `<p><strong>Кроки:</strong> ${value.map(item => escapeKnowHtml(item)).join(' → ')}</p>`;
+      } else if (value && value.trim()) {
+        const label = document.querySelector(`label[for="${fieldId}"]`);
+        const labelText = label ? label.textContent.replace(/^\s+|\s+$/g, '').replace(/\n/g, ' ').trim() : fieldId;
+        html += `<p><strong>${escapeKnowHtml(labelText)}:</strong> ${escapeKnowHtml(value)}</p>`;
+      }
+    });
+  });
+
+  const plan = JSON.parse(localStorage.getItem('goals-motivation-plan') || 'null');
+  if (plan) {
+    hasContent = true;
+    html += '<h5>Мій мотиваційний план</h5>';
+    Object.entries(plan).forEach(([fieldId, value]) => {
+      if (!value || !value.trim()) return;
+      const label = document.querySelector(`label[for="${fieldId}"]`);
+      const labelText = label ? label.textContent.replace(/^\s+|\s+$/g, '').replace(/\n/g, ' ').trim() : fieldId;
+      html += `<p><strong>${escapeKnowHtml(labelText)}:</strong> ${escapeKnowHtml(value)}</p>`;
+    });
+  }
+
+  output.innerHTML = hasContent
+    ? html
+    : '<p>Поки немає збережених цілей. Заповніть вправу та натисніть кнопку збереження.</p>';
+  output.classList.add('visible');
+  output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+const motivationPlanFields = ['plan-goal', 'plan-term', 'plan-step-one', 'plan-obstacle', 'plan-help'];
+const savedMotivationPlan = JSON.parse(localStorage.getItem('goals-motivation-plan') || 'null');
+if (savedMotivationPlan) {
+  motivationPlanFields.forEach(id => {
+    if (savedMotivationPlan[id]) document.getElementById(id).value = savedMotivationPlan[id];
+  });
+}
+
+document.getElementById('save-motivation-plan').addEventListener('click', () => {
+  const plan = {};
+  motivationPlanFields.forEach(id => { plan[id] = document.getElementById(id).value; });
+  localStorage.setItem('goals-motivation-plan', JSON.stringify(plan));
+  showToast('Мотиваційний план збережено');
+  renderMotivationPlan();
+});
+
+function renderMotivationPlan() {
+  const plan = JSON.parse(localStorage.getItem('goals-motivation-plan') || 'null');
+  const output = document.getElementById('motivation-plan-output');
+  if (!plan) {
+    output.textContent = 'Заповніть поля мотиваційного плану й натисніть «Зберегти мотиваційний план».';
+  } else {
+    const labels = {
+      'plan-goal': 'Мета',
+      'plan-term': 'Термін',
+      'plan-step-one': 'Перший крок',
+      'plan-obstacle': 'Можлива перешкода',
+      'plan-help': 'Спосіб подолання'
+    };
+    output.innerHTML = Object.entries(labels).map(([id, label]) =>
+      `<strong>${label}:</strong> ${escapeKnowHtml(plan[id] || '—')}`
+    ).join('<br>');
+  }
+  output.classList.add('visible');
+}
+
+document.getElementById('show-motivation-plan').addEventListener('click', renderMotivationPlan);
+document.getElementById('show-goals-results').addEventListener('click', renderGoalsResults);
+document.getElementById('clear-goals-results').addEventListener('click', () => {
+  if (!window.confirm('Очистити всі збережені відповіді у розділі «Ставлю цілі»?')) return;
+  Object.keys(goalsExerciseNames).forEach(exerciseId => localStorage.removeItem(`goals-${exerciseId}`));
+  localStorage.removeItem('goals-motivation-plan');
+  document.querySelectorAll('#panel-goals textarea, #panel-goals input').forEach(field => { field.value = ''; });
+  document.querySelectorAll('#panel-goals .selected').forEach(button => button.classList.remove('selected'));
+  document.querySelectorAll('#goal-steps-list .goal-step-row').forEach((row, index) => {
+    if (index > 2) row.remove();
+  });
+  const output = document.getElementById('goals-results-output');
+  output.innerHTML = '<p>Записи розділу «Ставлю цілі» очищено.</p>';
+  output.classList.add('visible');
+  document.getElementById('motivation-plan-output').classList.remove('visible');
+  showToast('Записи розділу очищено');
+});
+
 document.querySelectorAll('[data-support]').forEach(input => {
   input.value = localStorage.getItem(`support-${input.dataset.support}`) || '';
 });

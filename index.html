@@ -440,17 +440,200 @@
         </article>
 
         <article class="component-panel" id="panel-goals" role="tabpanel" aria-labelledby="tab-goals" data-panel="goals" hidden>
-          <div class="panel-copy">
-            <p class="card-kicker">Мотиваційний компонент</p>
-            <h3>Перетворюю бажання на напрямок</h3>
-            <p>Корисна мета є конкретною, значущою і контрольованою. Замість ідеального результату визначаю наступний реалістичний крок.</p>
-            <div class="prompt"><span>Метод маленького кроку</span><p>Чого я можу навчитися вже цього тижня за 20 хвилин на день?</p></div>
-          </div>
-          <div class="reflection-card">
-            <label for="goal-answer">Моя мета на тиждень</label>
-            <textarea id="goal-answer" rows="5" placeholder="Я хочу… Мій перший крок…"></textarea>
-            <button class="save-note" type="button" data-save="goal-answer">Зберегти запис</button>
-            <span class="save-status" aria-live="polite"></span>
+          <div class="goals-panel">
+            <header class="goals-intro">
+              <p class="card-kicker">Мотиваційний компонент</p>
+              <h3>Мої бажання та прагнення</h3>
+              <p>Мета допомагає не розгубитися серед багатьох можливостей. Вона не обов’язково має бути великою чи остаточною: цілі можуть змінюватися разом із досвідом, обставинами й новими знаннями про себе.</p>
+              <p>У воєнний час плани можуть потребувати паузи або коригування. Це не означає відмову від себе — це вміння шукати реалістичний наступний крок і зберігати власний напрямок.</p>
+            </header>
+
+            <nav class="goals-section-nav" aria-label="Підрозділи розділу Ставлю цілі">
+              <button type="button" class="goals-section-link active" data-goals-section="desires">Мої бажання та прагнення</button>
+              <button type="button" class="goals-section-link" data-goals-section="future">Бачу своє майбутнє</button>
+              <button type="button" class="goals-section-link" data-goals-section="dreamgoal">Від мрії до мети</button>
+              <button type="button" class="goals-section-link" data-goals-section="motivation">Що мене мотивує?</button>
+              <button type="button" class="goals-section-link" data-goals-section="persist">Я не здаюся</button>
+            </nav>
+
+            <section class="goals-section active" data-goals-panel="desires" id="goals-desires">
+              <div class="goals-section-heading"><span class="goals-number">01</span><div><p class="card-kicker">Бажання · потреби · інтереси · мрії</p><h4>Мої бажання та прагнення</h4></div></div>
+              <article class="goals-exercise" data-goals-exercise="wishmap">
+                <div class="exercise-heading"><span class="exercise-index">1</span><div><p class="card-kicker">Вправа</p><h4>Моя карта бажань</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> побачити різні прагнення в навчанні, стосунках, здоров’ї, творчості та майбутній діяльності.</div>
+                  <p><strong>Інструкція:</strong> обери сфери життя і допиши бажання в кожній із них. Починай із формулювання «я хочу…», не оцінюючи, чи це достатньо практично чи значуще для інших.</p>
+                  <div class="wish-spheres">
+                    <label class="wish-sphere"><span>Навчання</span><textarea id="wish-study" rows="3" placeholder="Я хочу…"></textarea></label>
+                    <label class="wish-sphere"><span>Розвиток себе</span><textarea id="wish-self" rows="3" placeholder="Я хочу…"></textarea></label>
+                    <label class="wish-sphere"><span>Стосунки</span><textarea id="wish-people" rows="3" placeholder="Я хочу…"></textarea></label>
+                    <label class="wish-sphere"><span>Творчість і інтереси</span><textarea id="wish-creativity" rows="3" placeholder="Я хочу…"></textarea></label>
+                    <label class="wish-sphere"><span>Майбутня діяльність</span><textarea id="wish-work" rows="3" placeholder="Я хочу…"></textarea></label>
+                    <label class="wish-sphere"><span>Спокій і добробут</span><textarea id="wish-wellbeing" rows="3" placeholder="Я хочу…"></textarea></label>
+                  </div>
+                  <div class="know-reflection"><strong>Запитання для самоаналізу:</strong><ul><li>Яке бажання належить мені, а яке прийшло від очікувань дорослих чи однолітків?</li><li>Чи відчуваю я потребу в більшій самостійності чи підтримці за цим бажанням?</li><li>Яке прагнення можна дослідити у маленькому експерименті?</li></ul></div>
+                  <button type="button" class="goals-save button button-primary" data-save-goals="wishmap">Зберегти карту</button><span class="goals-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+            </section>
+
+            <section class="goals-section" data-goals-panel="future" id="goals-future" hidden>
+              <div class="goals-section-heading"><span class="goals-number">02</span><div><p class="card-kicker">Гнучке бачення можливого майбутнього</p><h4>Бачу своє майбутнє</h4></div></div>
+              <article class="goals-exercise" data-goals-exercise="fiveyears">
+                <div class="exercise-heading"><span class="exercise-index">2</span><div><p class="card-kicker">Вправа</p><h4>Моє майбутнє через 5 років</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> уявити бажаний, але реалістичний образ майбутнього і помітити ресурси, які допоможуть рухатися до нього поступово.</div>
+                  <p><strong>Інструкція:</strong> опиши звичайний день через п’ять років. Не обов’язково знати точну професію — важливі щоденні заняття, стосунки, відчуття і способи підтримки себе.</p>
+                  <div class="five-years-fields">
+                    <label class="know-field" for="five-day">Мій звичайний день<textarea id="five-day" rows="3" placeholder="Де я живу, чим зайнятий/зайнята, з ким проводжу час…"></textarea></label>
+                    <label class="know-field" for="five-feeling">Що я відчуваю в цьому житті?<textarea id="five-feeling" rows="3"></textarea></label>
+                    <label class="know-field" for="five-support">Хто чи що мене підтримує?<textarea id="five-support" rows="3"></textarea></label>
+                    <label class="know-field" for="five-now">Що вже можу дослідити або навчитися зараз?<textarea id="five-now" rows="3"></textarea></label>
+                  </div>
+                  <div class="know-reflection"><strong>Запитання для самоаналізу:</strong><ul><li>Які частини майбутнього можуть змінитися без втрати головної цінності?</li><li>Що в описі зараз є реальним ресурсом, а що — надією на певні обставини?</li><li>Який один маленький крок знайомить мене з цим напрямком?</li></ul></div>
+                  <button type="button" class="goals-save button button-primary" data-save-goals="fiveyears">Зберегти бачення</button><span class="goals-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+            </section>
+
+            <section class="goals-section" data-goals-panel="dreamgoal" id="goals-dreamgoal" hidden>
+              <div class="goals-section-heading"><span class="goals-number">03</span><div><p class="card-kicker">Значущий і конкретний напрямок</p><h4>Від мрії до мети</h4></div></div>
+              <article class="goals-exercise" data-goals-exercise="dreamgoal">
+                <div class="exercise-heading"><span class="exercise-index">3</span><div><p class="card-kicker">Вправа</p><h4>Від мрії до мети</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> перетворити загальне бажання на конкретну і гнучку ціль із реалістичним результатом.</div>
+                  <p><strong>Інструкція:</strong> запиши мрію, додай до неї результат, який можна побачити чи перевірити, і обмежений у часі перший етап.</p>
+                  <div class="goal-builder">
+                    <label class="know-field" for="dream-text">Моя мрія<textarea id="dream-text" rows="3" placeholder="Наприклад, я хочу краще розуміти програмування…"></textarea></label>
+                    <label class="know-field" for="goal-result">Конкретний результат<textarea id="goal-result" rows="3" placeholder="Наприклад, створю маленький сайт для школи…"></textarea></label>
+                    <label class="know-field" for="goal-why">Чому це важливо для мене?<textarea id="goal-why" rows="3"></textarea></label>
+                    <label class="know-field" for="goal-date">Реалістичний термін<textarea id="goal-date" type="text" rows="2" placeholder="Наприклад, до кінця місяця"></textarea></label>
+                  </div>
+                  <div class="goal-preview" id="goal-preview" aria-live="polite">Тут з’явиться коротке формулювання твоєї цілі.</div>
+                  <button type="button" class="goal-preview-button" id="build-goal">Сформувати формулювання</button>
+                  <div class="know-reflection"><strong>Запитання для самоаналізу:</strong><ul><li>Чи ціль пов’язана з моєю цінністю або лише з очікуванням іншої людини?</li><li>Чи можна перевірити прогрес без порівняння з іншими?</li><li>Яку частину цілі я можу змінити без почуття провини?</li></ul></div>
+                  <button type="button" class="goals-save button button-primary" data-save-goals="dreamgoal">Зберегти ціль</button><span class="goals-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+
+              <article class="goals-exercise" data-goals-exercise="steps">
+                <div class="exercise-heading"><span class="exercise-index">4</span><div><p class="card-kicker">Вправа</p><h4>Маленькі кроки до великої мети</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> розкласти ціль на доступні кроки і передбачити підтримку для складних моментів.</div>
+                  <p><strong>Інструкція:</strong> додай до п’яти кроків із послідовністю виконання. Можна змінювати порядок і терміни після нового досвіду.</p>
+                  <div class="step-builder">
+                    <div id="goal-steps-list" class="goal-steps-list"></div>
+                    <button type="button" class="step-add" id="add-goal-step">+ Додати крок</button>
+                  </div>
+                  <div class="know-reflection"><strong>Запитання для самоаналізу:</strong><ul><li>Який крок перший і достатньо маленький для реального початку?</li><li>Чи є кроки, що залежать від інших людей чи обставин?</li><li>Як позначити прогрес окрім остаточного результату?</li></ul></div>
+                  <button type="button" class="goals-save button button-primary" data-save-goals="steps">Зберегти покроковий план</button><span class="goals-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+            </section>
+
+            <section class="goals-section" data-goals-panel="motivation" id="goals-motivation" hidden>
+              <div class="goals-section-heading"><span class="goals-number">04</span><div><p class="card-kicker">Внутрішня і зовнішня підтримка руху</p><h4>Що мене мотивує?</h4></div></div>
+              <article class="goals-exercise" data-goals-exercise="engine">
+                <div class="exercise-heading"><span class="exercise-index">5</span><div><p class="card-kicker">Вправа</p><h4>Мій мотиваційний двигун</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> дослідити, що дає бажання починати і продовжувати, і що може полегшити процес.</div>
+                  <p><strong>Інструкція:</strong> обери джерела мотивації, які знаєш у собі. Потім опиши, як вони можуть допомогти саме зараз.</p>
+                  <div class="engine-options">
+                    <button type="button" class="engine-choice" data-goals-choice="Цікавість">Цікавість</button>
+                    <button type="button" class="engine-choice" data-goals-choice="Автономність">Автономність</button>
+                    <button type="button" class="engine-choice" data-goals-choice="Зростання">Зростання</button>
+                    <button type="button" class="engine-choice" data-goals-choice="Допомога іншим">Допомога іншим</button>
+                    <button type="button" class="engine-choice" data-goals-choice="Визнання">Визнання</button>
+                    <button type="button" class="engine-choice" data-goals-choice="Належність">Належність</button>
+                    <button type="button" class="engine-choice" data-goals-choice="Відповідальність">Відповідальність</button>
+                    <button type="button" class="engine-choice" data-goals-choice="Почуття безпеки">Почуття безпеки</button>
+                  </div>
+                  <label class="know-field" for="engine-support">Що конкретно підтримує мій рух?<textarea id="engine-support" rows="3" placeholder="Наприклад, нагадування про цінність, коротка паузу, підтримку друга, зручний час…"></textarea></label>
+                  <div class="know-reflection"><strong>Запитання для самоаналізу:</strong><ul><li>Яка мотивація народжується всередині, а яка з’являється зі зв’язків чи оцінки?</li><li>Що робить крок привабливішим без обіцянки постійної радісності?</li><li>Як налаштувати мотивацію на енергійний і на втомлений день?</li></ul></div>
+                  <button type="button" class="goals-save button button-primary" data-save-goals="engine">Зберегти мотор мотивації</button><span class="goals-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+
+              <article class="goals-exercise" data-goals-exercise="progress">
+                <div class="exercise-heading"><span class="exercise-index">7</span><div><p class="card-kicker">Вправа</p><h4>Мій прогрес</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> помічати маленькі перемоги й реальні ознаки руху, а не лише остаточний результат.</div>
+                  <p><strong>Інструкція:</strong> запиши зроблене, один маленький висновок і наступну доступну дію. Прогрес можна показувати в будь-яких одиницях.</p>
+                  <div class="progress-fields">
+                    <label class="know-field" for="progress-done">Що я уже зробив/зробила?<textarea id="progress-done" rows="3"></textarea></label>
+                    <label class="know-field" for="progress-learned">Чого навчився/навчилася?<textarea id="progress-learned" rows="3"></textarea></label>
+                    <label class="know-field" for="progress-next">Мій наступний маленький крок?<textarea id="progress-next" rows="3"></textarea></label>
+                  </div>
+                  <div class="progress-meter" aria-label="Позначте відчуття руху">
+                    <span>Щільність руху:</span>
+                    <button type="button" class="progress-level" data-progress="1">1</button>
+                    <button type="button" class="progress-level" data-progress="2">2</button>
+                    <button type="button" class="progress-level" data-progress="3">3</button>
+                    <button type="button" class="progress-level" data-progress="4">4</button>
+                    <button type="button" class="progress-level" data-progress="5">5</button>
+                  </div>
+                  <div class="know-reflection"><strong>Запитання для самоаналізу:</strong><ul><li>Що я зазвичай не вважаю досягненням, але справді було важким кроком?</li><li>Який висновок можна взяти з цього тижня без самоосуду?</li><li>Яка підтримка зробить наступний крок доступнішою?</li></ul></div>
+                  <button type="button" class="goals-save button button-primary" data-save-goals="progress">Зберегти прогрес</button><span class="goals-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+            </section>
+
+            <section class="goals-section" data-goals-panel="persist" id="goals-persist" hidden>
+              <div class="goals-section-heading"><span class="goals-number">05</span><div><p class="card-kicker">Гнучкість і повернення до руху</p><h4>Я не здаюся</h4></div></div>
+              <article class="goals-exercise" data-goals-exercise="setback">
+                <div class="exercise-heading"><span class="exercise-index">6</span><div><p class="card-kicker">Вправа</p><h4>Що робити, коли не виходить?</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> зменшити тиск після невдачі й знайти різні способи знову наблизитися до мети.</div>
+                  <p><strong>Інструкція:</strong> опиши складність коротко, відокрем те, що можна змінити від того, що не підкоряється контролю, і обери декілька альтернатив.</p>
+                  <div class="setback-fields">
+                    <label class="know-field" for="setback-what">Що не вийшло?<textarea id="setback-what" rows="3"></textarea></label>
+                    <label class="know-field" for="setback-fact">Що з цього є фактом, а що — моїм висновком?<textarea id="setback-fact" rows="3"></textarea></label>
+                    <label class="know-field" for="setback-control">Що я можу змінити?<textarea id="setback-control" rows="3"></textarea></label>
+                  </div>
+                  <div class="alternative-options">
+                    <button type="button" class="alternative-choice" data-goals-choice="Зменшити крок">Зменшити крок</button>
+                    <button type="button" class="alternative-choice" data-goals-choice="Запросити підтримку">Запросити підтримку</button>
+                    <button type="button" class="alternative-choice" data-goals-choice="Змінити метод">Змінити метод</button>
+                    <button type="button" class="alternative-choice" data-goals-choice="Зробити паузу">Зробити паузу</button>
+                    <button type="button" class="alternative-choice" data-goals-choice="Переформулювати мету">Переформулювати мету</button>
+                  </div>
+                  <label class="know-field" for="setback-next">Мій наступний доступний варіант<textarea id="setback-next" rows="3"></textarea></label>
+                  <div class="know-reflection"><strong>Запитання для самоаналізу:</strong><ul><li>Що я навчився/навчилася завдяки цій спробі?</li><li>Чи потрібно змінювати мету чи тільки спосіб її досягнення?</li><li>Як зберегти повагу до себе у складний період?</li></ul></div>
+                  <button type="button" class="goals-save button button-primary" data-save-goals="setback">Зберегти план повернення</button><span class="goals-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+            </section>
+
+            <div class="goals-advice-grid">
+              <aside class="goals-advice-card psychologist"><p class="card-kicker">Поради психолога</p><h4>Мотивація без порівнянь</h4><ul><li>Порівнюйте себе переважно із попередніми власними кроками, а не з ідеальним результатом чи життям інших.</li><li>Страх невдачі зменшується, коли крок стає меншим і перевіряє інформацію, а не доводить цінність особистості.</li><li>Маленькі перемоги не слід відкладати як «недостатні» — їх можна помічати і використати як сигнал до відпочинку.</li><li>Мотивація може коливатися. Пауза, корекція мети або турбота про базове не є обов’язково відмовою.</li></ul></aside>
+              <aside class="goals-advice-card parents"><p class="card-kicker">Для батьків</p><h4>Підтримувати бажання підлітка</h4><ul><li>Запитуйте про його власну ціль і чому вона важлива, а не відразу переводьте розмову на оцінку успіху.</li><li>Розділяйте підтримку і контроль: пропонуйте ресурс, але дозвольте обирати темп і спосіб.</li><li>Не нав’язуйте власну професію, ступінь успішності чи очікуваний життєвий сценарій.</li><li>Заохочуйте спробу і процес; допомагайте відновлюватися після невдачі без докорів.</li></ul></aside>
+              <aside class="goals-advice-card teachers"><p class="card-kicker">Для педагогів</p><h4>Навчальна мотивація й ініціатива</h4><ul><li>Давайте реальний вибір теми, способу презентації та послідовності кроків.</li><li>Пояснюйте критерії заздалегідь і відокремлюйте зворотний зв’язок від оцінки особистості.</li><li>Створюйте безпечні короткі експерименти: припущення перевіряються, помилка стає даними.</li><li>Помічайте автономію та допомогу однокласникам, а не лише очікуваний кінцевий бал.</li></ul></aside>
+            </div>
+
+            <section class="motivation-plan" aria-labelledby="motivation-plan-title">
+              <div class="motivation-plan-heading"><p class="card-kicker">Мій мотиваційний план</p><h4 id="motivation-plan-title">Зібрати ціль у маленький і зрозумілий план</h4></div>
+              <div class="motivation-plan-fields">
+                <label class="know-field" for="plan-goal">Моя мета<textarea id="plan-goal" rows="3"></textarea></label>
+                <label class="know-field" for="plan-term">Мій термін<textarea id="plan-term" rows="2"></textarea></label>
+                <label class="know-field" for="plan-step-one">Перший конкретний крок<textarea id="plan-step-one" rows="3"></textarea></label>
+                <label class="know-field" for="plan-obstacle">Можлива перешкода<textarea id="plan-obstacle" rows="3"></textarea></label>
+                <label class="know-field" for="plan-help">Як я подолаю або обійду перешкоду?<textarea id="plan-help" rows="3"></textarea></label>
+              </div>
+              <div class="motivation-plan-actions">
+                <button type="button" class="button button-primary" id="save-motivation-plan">Зберегти мотиваційний план</button>
+                <button type="button" class="text-action" id="show-motivation-plan">Показати план</button>
+              </div>
+              <div class="motivation-plan-output" id="motivation-plan-output" aria-live="polite"></div>
+            </section>
+
+            <section class="goals-results" aria-labelledby="goals-results-title">
+              <div><p class="card-kicker">Мої цілі та прогрес</p><h4 id="goals-results-title">Мій мотиваційний результат</h4><p>Всі відповіді зберігаються лише в цьому браузері на цьому пристрої.</p></div>
+              <div class="goals-result-actions">
+                <button type="button" class="button button-primary" id="show-goals-results">Показати всі записи</button>
+                <button type="button" class="text-action" id="clear-goals-results">Очистити записи розділу</button>
+              </div>
+              <div class="goals-results-output" id="goals-results-output" aria-live="polite"></div>
+            </section>
           </div>
         </article>
 
