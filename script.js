@@ -174,6 +174,129 @@ document.getElementById('clear-know-results').addEventListener('click', () => {
   showToast('Записи розділу очищено');
 });
 
+const feelExerciseNames = {
+  diary: 'Щоденник емоцій',
+  wheel: 'Колесо емоцій',
+  behind: 'Що стоїть за моєю емоцією?',
+  suitcase: 'Моя валізка ресурсів',
+  calmplace: 'Місце спокою',
+  plan: 'Мій план підтримки у складній ситуації'
+};
+
+document.querySelectorAll('[data-feel-section]').forEach(link => {
+  link.addEventListener('click', () => {
+    const sectionId = link.dataset.feelSection;
+    document.querySelectorAll('[data-feel-section]').forEach(item => item.classList.toggle('active', item === link));
+    document.querySelectorAll('[data-feel-section-panel]').forEach(panel => {
+      const active = panel.dataset.feelSectionPanel === sectionId;
+      panel.hidden = !active;
+      panel.classList.toggle('active', active);
+    });
+  });
+});
+
+document.querySelectorAll('.feel-mood, .wheel-family, .wheel-shade').forEach(button => {
+  button.addEventListener('click', () => {
+    if (button.classList.contains('wheel-family')) {
+      button.parentElement.querySelectorAll('.wheel-family').forEach(item => item.classList.remove('selected'));
+    }
+    button.classList.toggle('selected');
+  });
+});
+
+function getFeelSelections(exerciseId) {
+  const exercise = document.querySelector(`[data-feel-exercise="${exerciseId}"]`);
+  if (!exercise) return [];
+  const selections = [];
+  exercise.querySelectorAll('.selected[data-feel-choice]').forEach(button => selections.push(button.dataset.feelChoice));
+  exercise.querySelectorAll('.wheel-family.selected').forEach(button => selections.push(button.dataset.wheelFamily));
+  exercise.querySelectorAll('.choice-check input:checked').forEach(input => selections.push(input.value));
+  return selections;
+}
+
+function restoreFeelExercise(exerciseId) {
+  const saved = JSON.parse(localStorage.getItem(`feel-${exerciseId}`) || 'null');
+  if (!saved) return;
+  const exercise = document.querySelector(`[data-feel-exercise="${exerciseId}"]`);
+  if (!exercise) return;
+  exercise.querySelectorAll('[data-feel-choice], [data-wheel-family]').forEach(button => {
+    const choice = button.dataset.feelChoice || button.dataset.wheelFamily;
+    button.classList.toggle('selected', (saved.selections || []).includes(choice));
+  });
+  exercise.querySelectorAll('.choice-check input').forEach(input => {
+    input.checked = (saved.selections || []).includes(input.value);
+  });
+  exercise.querySelectorAll('textarea').forEach(textarea => {
+    if (saved.answers && Object.prototype.hasOwnProperty.call(saved.answers, textarea.id)) {
+      textarea.value = saved.answers[textarea.id];
+    }
+  });
+}
+
+Object.keys(feelExerciseNames).forEach(restoreFeelExercise);
+
+document.querySelectorAll('[data-save-feel]').forEach(button => {
+  button.addEventListener('click', () => {
+    const exerciseId = button.dataset.saveFeel;
+    const exercise = document.querySelector(`[data-feel-exercise="${exerciseId}"]`);
+    const answers = {};
+    exercise.querySelectorAll('textarea').forEach(textarea => {
+      answers[textarea.id] = textarea.value;
+    });
+    localStorage.setItem(`feel-${exerciseId}`, JSON.stringify({
+      selections: getFeelSelections(exerciseId),
+      answers
+    }));
+    const status = button.nextElementSibling;
+    status.textContent = 'Вправу збережено на цьому пристрої';
+    setTimeout(() => { status.textContent = ''; }, 3000);
+  });
+});
+
+function renderFeelResults() {
+  const output = document.getElementById('feel-results-output');
+  let hasContent = false;
+  let html = '';
+
+  Object.entries(feelExerciseNames).forEach(([exerciseId, title]) => {
+    const saved = JSON.parse(localStorage.getItem(`feel-${exerciseId}`) || 'null');
+    if (!saved) return;
+    const selections = saved.selections || [];
+    const answers = saved.answers || {};
+    const answerValues = Object.values(answers).filter(value => value && value.trim());
+    if (!selections.length && !answerValues.length) return;
+
+    hasContent = true;
+    html += `<h5>${title}</h5>`;
+    if (selections.length) html += `<p><strong>Позначено:</strong> ${selections.map(value => escapeKnowHtml(value)).join(', ')}</p>`;
+    Object.entries(answers).forEach(([fieldId, value]) => {
+      if (!value || !value.trim()) return;
+      const label = document.querySelector(`label[for="${fieldId}"]`);
+      const labelText = label ? label.textContent.replace(/^\s+|\s+$/g, '').replace(/\n/g, ' ').trim() : fieldId;
+      html += `<p><strong>${escapeKnowHtml(labelText)}:</strong> ${escapeKnowHtml(value)}</p>`;
+    });
+  });
+
+  output.innerHTML = hasContent
+    ? html
+    : '<p>Поки немає збережених відповідей. Оберіть вправу, заповніть її та натисніть «Зберегти».</p>';
+  output.classList.add('visible');
+  output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+document.getElementById('show-feel-results').addEventListener('click', renderFeelResults);
+document.getElementById('clear-feel-results').addEventListener('click', () => {
+  if (!window.confirm('Очистити всі збережені відповіді у розділі «Відчуваю»?')) return;
+  Object.keys(feelExerciseNames).forEach(exerciseId => localStorage.removeItem(`feel-${exerciseId}`));
+  document.querySelectorAll('#panel-feel textarea').forEach(textarea => { textarea.value = ''; });
+  document.querySelectorAll('#panel-feel .selected').forEach(button => button.classList.remove('selected'));
+  document.querySelectorAll('#panel-feel .choice-check input').forEach(input => { input.checked = false; });
+  const output = document.getElementById('feel-results-output');
+  output.innerHTML = '<p>Записи розділу «Відчуваю» очищено.</p>';
+  output.classList.add('visible');
+  showToast('Записи розділу очищено');
+});
+
 const toast = document.getElementById('toast');
 function showToast(message) {
   toast.textContent = message;

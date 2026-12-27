@@ -258,17 +258,184 @@
         </article>
 
         <article class="component-panel" id="panel-feel" role="tabpanel" aria-labelledby="tab-feel" data-panel="feel" hidden>
-          <div class="panel-copy">
-            <p class="card-kicker">Емоційний компонент</p>
-            <h3>Допомагаю собі розуміти почуття</h3>
-            <p>Емоція — це сигнал, а не наказ. Замість того, щоб оцінювати себе, спочатку назви почуття й обставини, які його викликали.</p>
-            <div class="prompt"><span>Формула «назвати — зрозуміти»</span><p>«Я відчуваю ___, коли ___, тому зараз мені потрібне ___».</p></div>
-          </div>
-          <div class="reflection-card">
-            <label for="feel-answer">Мій стан зараз</label>
-            <textarea id="feel-answer" rows="5" placeholder="Я відчуваю…"></textarea>
-            <button class="save-note" type="button" data-save="feel-answer">Зберегти запис</button>
-            <span class="save-status" aria-live="polite"></span>
+          <div class="feel-panel">
+            <header class="feel-intro">
+              <p class="card-kicker">Емоційний компонент</p>
+              <h3>Світ моїх емоцій</h3>
+              <p>Емоції допомагають побачити, що відбувається всередині та що нам зараз потрібно. Розуміння емоцій не означає одразу змінити їх — важливо спочатку назвати стан, відчути межі і обрати бережний крок.</p>
+              <p>У складні часи реакції можуть бути сильними або змінними. Це може відбуватися у відповідь на реальні труднощі. Ти можеш зупинитися на будь-якому кроці і повернутися до вправи пізніше.</p>
+            </header>
+
+            <nav class="feel-section-nav" aria-label="Підрозділи розділу Відчуваю">
+              <button type="button" class="feel-section-link active" data-feel-section="emotions">Світ моїх емоцій</button>
+              <button type="button" class="feel-section-link" data-feel-section="understand">Я розумію себе</button>
+              <button type="button" class="feel-section-link" data-feel-section="difficult">Коли непросто</button>
+              <button type="button" class="feel-section-link" data-feel-section="resources">Мої ресурси</button>
+              <button type="button" class="feel-section-link" data-feel-section="care">Я можу подбати про себе</button>
+            </nav>
+
+            <section class="feel-section active" id="feel-emotions" data-feel-section-panel="emotions">
+              <div class="feel-section-heading">
+                <span class="feel-section-number">01</span>
+                <div><p class="card-kicker">Розпізнаю · називаю · розумію</p><h4>Світ моїх емоцій</h4></div>
+              </div>
+              <article class="feel-exercise" data-feel-exercise="diary">
+                <div class="exercise-heading"><span class="exercise-index">1</span><div><p class="card-kicker">Вправа</p><h4>Щоденник емоцій</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> помітити зв’язок між ситуацією, тілесною реакцією та емоційним станом.</div>
+                  <p><strong>Інструкція:</strong> обери емоції, які найближчі до твого стану зараз. Коротко опиши ситуацію й те, що відбувається в тілі або думках.</p>
+                  <div class="feel-moods" aria-label="Оберіть емоції">
+                    <button type="button" class="feel-mood" data-feel-choice="Спокій">Спокій</button>
+                    <button type="button" class="feel-mood" data-feel-choice="Радість">Радість</button>
+                    <button type="button" class="feel-mood" data-feel-choice="Тривога">Тривога</button>
+                    <button type="button" class="feel-mood" data-feel-choice="Сум">Сум</button>
+                    <button type="button" class="feel-mood" data-feel-choice="Злість">Злість</button>
+                    <button type="button" class="feel-mood" data-feel-choice="Невпевненість">Невпевненість</button>
+                    <button type="button" class="feel-mood" data-feel-choice="Втома">Втома</button>
+                    <button type="button" class="feel-mood" data-feel-choice="Надія">Надія</button>
+                  </div>
+                  <div class="feel-fields">
+                    <label class="know-field" for="diary-situation">Що сталося або що я зараз переживаю?<textarea id="diary-situation" rows="3"></textarea></label>
+                    <label class="know-field" for="diary-body">Що відчуваю в тілі або думках?<textarea id="diary-body" rows="3"></textarea></label>
+                  </div>
+                  <div class="know-reflection"><strong>Підсумкові запитання:</strong><ul><li>Чи зручно було назвати стан однією або кількома словами?</li><li>Що в описі ситуації вже є фактом, а що — припущенням?</li><li>Що могло б допомогти відчути трохи більше опори?</li></ul></div>
+                  <button type="button" class="feel-save button button-primary" data-save-feel="diary">Зберегти вправу</button><span class="feel-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+
+              <article class="feel-exercise" data-feel-exercise="wheel">
+                <div class="exercise-heading"><span class="exercise-index">2</span><div><p class="card-kicker">Вправа</p><h4>Колесо емоцій</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> розрізняти загальну емоцію й більш точні відтінки переживання.</div>
+                  <p><strong>Інструкція:</strong> обери спочатку ширшу емоцію в центрі колеса, потім познач її точніше з трьох варіантів. Можна обрати кілька відтінків.</p>
+                  <div class="emotion-wheel" aria-label="Вибір емоцій за відтінками">
+                    <fieldset><legend>Центральна емоція</legend><div class="choice-grid wheel-grid">
+                      <button type="button" class="wheel-family" data-wheel-family="Радість">Радість</button>
+                      <button type="button" class="wheel-family" data-wheel-family="Сум">Сум</button>
+                      <button type="button" class="wheel-family" data-wheel-family="Злість">Злість</button>
+                      <button type="button" class="wheel-family" data-wheel-family="Страх">Страх</button>
+                    </div></fieldset>
+                    <fieldset><legend>Точніші відтінки</legend><div class="choice-grid wheel-grid" id="wheel-shades">
+                      <button type="button" class="wheel-shade" data-feel-choice="Надія">Надія</button>
+                      <button type="button" class="wheel-shade" data-feel-choice="Спокій">Спокій</button>
+                      <button type="button" class="wheel-shade" data-feel-choice="Вдячність">Вдячність</button>
+                      <button type="button" class="wheel-shade" data-feel-choice="Неприємне сумління">Неприємне сумління</button>
+                      <button type="button" class="wheel-shade" data-feel-choice="Самотність">Самотність</button>
+                      <button type="button" class="wheel-shade" data-feel-choice="Розчарування">Розчарування</button>
+                      <button type="button" class="wheel-shade" data-feel-choice="Роздратування">Роздратування</button>
+                      <button type="button" class="wheel-shade" data-feel-choice="Образа">Образа</button>
+                      <button type="button" class="wheel-shade" data-feel-choice="Нервовість">Нервовість</button>
+                      <button type="button" class="wheel-shade" data-feel-choice="Невпевненість">Невпевненість</button>
+                      <button type="button" class="wheel-shade" data-feel-choice="Побоювання">Побоювання</button>
+                    </div></fieldset>
+                  </div>
+                  <label class="know-field" for="wheel-note">Що змінилося, коли емоцію назвали точніше?<textarea id="wheel-note" rows="3"></textarea></label>
+                  <div class="know-reflection"><strong>Підсумкові запитання:</strong><ul><li>Яке слово відчувається найближчим саме сьогодні?</li><li>Чи може всередині бути одночасно кілька емоцій?</li><li>Що точне названня дозволяє тобі не поспішати?</li></ul></div>
+                  <button type="button" class="feel-save button button-primary" data-save-feel="wheel">Зберегти вправу</button><span class="feel-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+            </section>
+
+            <section class="feel-section" id="feel-understand" data-feel-section-panel="understand" hidden>
+              <div class="feel-section-heading"><span class="feel-section-number">02</span><div><p class="card-kicker">Усвідомлюю реакції, потреби і переживання</p><h4>Я розумію себе</h4></div></div>
+              <article class="feel-exercise" data-feel-exercise="behind">
+                <div class="exercise-heading"><span class="exercise-index">3</span><div><p class="card-kicker">Вправа</p><h4>Що стоїть за моєю емоцією?</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> уважно розділити подію, думку, емоцію та потребу без звинувачень у собі.</div>
+                  <p><strong>Інструкція:</strong> обери ситуацію без небезпечних подробностей. Заповни послідовність «що сталося — що я собі сказав/сказала — що відчуваю — чого, можливо, потребую».</p>
+                  <div class="behind-fields">
+                    <label class="know-field" for="behind-event">Що сталося?<textarea id="behind-event" rows="3"></textarea></label>
+                    <label class="know-field" for="behind-thought">Яка думка з’явилася?<textarea id="behind-thought" rows="3"></textarea></label>
+                    <label class="know-field" for="behind-emotion">Яку емоцію відчуваю?<textarea id="behind-emotion" rows="3"></textarea></label>
+                    <label class="know-field" for="behind-need">Якої потреби це торкнулося?<textarea id="behind-need" rows="3" placeholder="Наприклад, безпеки, спокою, розуміння, підтримки, паузи"></textarea></label>
+                  </div>
+                  <label class="know-field" for="behind-kindness">Що я можу сказати собі без жорсткого тону?<textarea id="behind-kindness" rows="3"></textarea></label>
+                  <div class="know-reflection"><strong>Підсумкові запитання:</strong><ul><li>Чи була думка фактом чи можливою інтерпретацією?</li><li>Чи помітив/помітила потребу, яка раніше залишалася поза увагою?</li><li>Яке доросле або дружнє твердження підтримало б мене зараз?</li></ul></div>
+                  <button type="button" class="feel-save button button-primary" data-save-feel="behind">Зберегти вправу</button><span class="feel-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+            </section>
+
+            <section class="feel-section" id="feel-difficult" data-feel-section-panel="difficult" hidden>
+              <div class="feel-section-heading"><span class="feel-section-number">03</span><div><p class="card-kicker">Коли навантаження стає більшим</p><h4>Коли непросто</h4></div></div>
+              <article class="feel-exercise" data-feel-exercise="plan">
+                <div class="exercise-heading"><span class="exercise-index">6</span><div><p class="card-kicker">Вправа</p><h4>Мій план підтримки у складній ситуації</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> заздалегідь визначити доступні кроки підтримки для хвилини тривоги, невизначеності або перевантаження.</div>
+                  <p><strong>Інструкція:</strong> запиши три дії з різних рівнів підтримки: для тіла, для уваги й для стосунків. Додай людину чи установу, до яких можна звернутися.</p>
+                  <div class="support-plan">
+                    <label class="know-field" for="plan-body">Що я можу зробити для тіла: дихання, вода, їжа, рух, сон, паузу?<textarea id="plan-body" rows="3"></textarea></label>
+                    <label class="know-field" for="plan-attention">Що допоможе зосередити увагу на найближчому кроку?<textarea id="plan-attention" rows="3"></textarea></label>
+                    <label class="know-field" for="plan-person">Кому я можу написати або сказати: «Мені зараз непросто»?<textarea id="plan-person" rows="3"></textarea></label>
+                    <label class="know-field" for="plan-next">Який єдиний крок я зроблю спочатку?<textarea id="plan-next" rows="3"></textarea></label>
+                  </div>
+                  <div class="know-reflection"><strong>Підсумкові запитання:</strong><ul><li>Чи план можна виконати без великого зусилля?</li><li>Куди звернутися, якщо очікувана підтримка не спрацює?</li><li>Чи потрібна професійна або екстрена допомога зараз?</li></ul></div>
+                  <button type="button" class="feel-save button button-primary" data-save-feel="plan">Зберегти план</button><span class="feel-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+            </section>
+
+            <section class="feel-section" id="feel-resources" data-feel-section-panel="resources" hidden>
+              <div class="feel-section-heading"><span class="feel-section-number">04</span><div><p class="card-kicker">Зовнішня підтримка та внутрішні сили</p><h4>Мої ресурси</h4></div></div>
+              <article class="feel-exercise" data-feel-exercise="suitcase">
+                <div class="exercise-heading"><span class="exercise-index">4</span><div><p class="card-kicker">Вправа</p><h4>Моя валізка ресурсів</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> зібрати внутрішні й зовнішні ресурси, до яких можна повернутися в складний момент.</div>
+                  <p><strong>Інструкція:</strong> обери речі, які можуть підтримувати тебе. Додай власний ресурс і ситуацію, для якої він стане корисним.</p>
+                  <div class="suitcase-grid">
+                    <label class="choice-check"><input type="checkbox" value="Довіра до себе"><span>Довіра до себе</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Дружня підтримка"><span>Дружня підтримка</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Родинна підтримка"><span>Родинна підтримка</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Улюблена музика"><span>Улюблена музика</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Прогулянка"><span>Прогулянка</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Творчість"><span>Творчість</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Тихий час"><span>Тихий час</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Допомога дорослого"><span>Допомога дорослого</span></label>
+                  </div>
+                  <label class="know-field" for="suitcase-own">Мій особливий ресурс і як він може допомогти?<textarea id="suitcase-own" rows="3"></textarea></label>
+                  <div class="know-reflection"><strong>Підсумкові запитання:</strong><ul><li>Який ресурс легше знайти навіть у важкий день?</li><li>Чи є людина, яку варто попередити про потребу в підтримці?</li><li>Який ресурс хочеться розвивати поступово?</li></ul></div>
+                  <button type="button" class="feel-save button button-primary" data-save-feel="suitcase">Зберегти валізку</button><span class="feel-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+            </section>
+
+            <section class="feel-section" id="feel-care" data-feel-section-panel="care" hidden>
+              <div class="feel-section-heading"><span class="feel-section-number">05</span><div><p class="card-kicker">Маленькі практики для повернення до себе</p><h4>Я можу подбати про себе</h4></div></div>
+              <article class="feel-exercise" data-feel-exercise="calmplace">
+                <div class="exercise-heading"><span class="exercise-index">5</span><div><p class="card-kicker">Вправа</p><h4>Місце спокою</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> уявно створити відчуття паузи й опори за допомоги образу, який асоціюється зі спокоєм.</div>
+                  <p><strong>Інструкція:</strong> уяви безпечне для тебе місце — реальне чи вигадане. Опиши види, звуки, відчуття й те, що дозволяє цьому місцю бути добрим до тебе.</p>
+                  <div class="calm-place">
+                    <div class="calm-horizon" aria-hidden="true"><span class="calm-sun"></span><span class="calm-hill"></span></div>
+                    <label class="know-field" for="calm-place-description">Моє місце спокою<textarea id="calm-place-description" rows="4" placeholder="Я бачу…, чую…, відчуваю в тілі…"></textarea></label>
+                  </div>
+                  <div class="know-reflection"><strong>Підсумкові запитання:</strong><ul><li>Що у цьому образі допомагає відчути менше напруження?</li><li>Який сенсорний елемент — вид, звук або відчуття — запам’ятати?</li><li>Чи можна повернутися до образу під час невеликої паузи?</li></ul></div>
+                  <button type="button" class="feel-save button button-primary" data-save-feel="calmplace">Зберегти місце</button><span class="feel-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+            </section>
+
+            <div class="feel-advice-grid">
+              <aside class="feel-advice-card psychologist"><p class="card-kicker">Поради психолога для старшокласників</p><h4>Бережне ставлення до власних емоцій</h4><ul><li>Емоції не вимагають негайних пояснень — назва може з’явитися поступово.</li><li>Розрізняй відчуття, думку й вимогу до себе: «я боюся», «я думаю», «я маю». </li><li>Для стабільності корисні сон, їжа, паузи й зв’язок із довіреною людиною.</li><li>Якщо емоції захоплюють на довгий час, звернення до дорослого чи фахівця є турботою, а не слабкістю.</li></ul></aside>
+              <aside class="feel-advice-card parents"><p class="card-kicker">Поради для батьків</p><h4>Емоційна підтримка без тиску</h4><ul><li>Спочатку вислухайте: «Ти хочеш розповісти чи просто бути поруч?».</li><li>Не квапте підлітка стати «позитивним» і не зводьте переживання до «є що страшніше».</li><li>Підтверджуйте почуття і одночасно залишайте межі безпеки.</li><li>Підтримуйте звернення до психолога, не третійте і не соромте за отримання допомоги.</li></ul></aside>
+              <aside class="feel-advice-card teachers"><p class="card-kicker">Поради для педагогів</p><h4>Психологічно безпечне середовище</h4><ul><li>Попереджайте про складні теми, де це доречно, і давайте можливість пройти повз без пояснень.</li><li>Не змушуйте публічно ділитися переживаннями чи читати особисті записи вголос.</li><li>Зберігайте передбачувану структуру, доступ до паузи й спокійний тон.</li><li>Після тривожної події зверніть увагу на контакти підтримки й можливість індивідуальної розмови.</li></ul></aside>
+            </div>
+
+            <section class="feel-help" aria-labelledby="feel-help-title">
+              <div><p class="card-kicker">Коли варто звернутися по допомогу</p><h4 id="feel-help-title">Якщо підтримка потрібна прямо зараз</h4></div>
+              <p>Зверніться до дорослого, якому довіряєте, педагога, батька або психолога школи, якщо важкі переживання тривають довго, заважають спати, навчатися, їсти або відчувати себе в безпеці. Допомога доречною і не пов’язана з тим, наскільки «серйозна» ситуація в чужому очікуванні.</p>
+              <p><strong>У разі безпосередньої небезпеки телефонуйте 112.</strong> Дитяча гаряча лінія: <strong>116 111</strong> (безкоштовно, цілодобово). Національна психологічна гаряча лінія: <strong>0 800 100 100</strong>.</p>
+            </section>
+
+            <section class="feel-results" aria-labelledby="feel-results-title">
+              <div><p class="card-kicker">Мій результат</p><h4 id="feel-results-title">Мої емоційні записки</h4><p>Збережені відповіді залишаються лише в цьому браузері на цьому пристрої.</p></div>
+              <div class="feel-result-actions">
+                <button type="button" class="button button-primary" id="show-feel-results">Показати мої відповіді</button>
+                <button type="button" class="text-action" id="clear-feel-results">Очистити записи розділу</button>
+              </div>
+              <div class="feel-results-output" id="feel-results-output" aria-live="polite"></div>
+            </section>
           </div>
         </article>
 
