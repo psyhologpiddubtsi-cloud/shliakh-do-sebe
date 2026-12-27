@@ -41,6 +41,139 @@ document.querySelectorAll('[data-save]').forEach(button => {
   });
 });
 
+const knowExerciseNames = {
+  strengths: 'Мої сильні сторони',
+  interests: 'Що мене захоплює?',
+  values: 'Мої цінності',
+  compass: 'Мій внутрішній компас',
+  future: 'Я через 5 років',
+  resources: 'Мої ресурси та можливості'
+};
+
+document.querySelectorAll('[data-exercise-link]').forEach(link => {
+  link.addEventListener('click', () => {
+    const exerciseId = link.dataset.exerciseLink;
+    document.querySelectorAll('[data-exercise-link]').forEach(item => item.classList.toggle('active', item === link));
+    document.querySelectorAll('[data-exercise]').forEach(exercise => {
+      const active = exercise.id === exerciseId;
+      exercise.hidden = !active;
+      exercise.classList.toggle('active', active);
+    });
+  });
+});
+
+document.querySelectorAll('.choice-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const group = chip.closest('[data-choice-group]');
+    const limit = Number(group.dataset.choiceLimit || 0);
+    if (!chip.classList.contains('selected') && limit > 0) {
+      const selectedCount = group.querySelectorAll('.choice-chip.selected').length;
+      if (selectedCount >= limit) {
+        showToast(`Можна обрати до ${limit} цінностей`);
+        return;
+      }
+    }
+    chip.classList.toggle('selected');
+  });
+});
+
+function getKnowSelections(exerciseId) {
+  const exercise = document.getElementById(exerciseId);
+  if (!exercise) return [];
+  const selections = [];
+  exercise.querySelectorAll('.choice-chip.selected').forEach(chip => selections.push(chip.dataset.choice));
+  exercise.querySelectorAll('.choice-check input:checked').forEach(input => selections.push(input.value));
+  return selections;
+}
+
+function restoreKnowExercise(exerciseId) {
+  const saved = JSON.parse(localStorage.getItem(`know-${exerciseId}`) || 'null');
+  if (!saved) return;
+  const exercise = document.getElementById(exerciseId);
+  if (!exercise) return;
+  exercise.querySelectorAll('.choice-chip').forEach(chip => {
+    chip.classList.toggle('selected', (saved.selections || []).includes(chip.dataset.choice));
+  });
+  exercise.querySelectorAll('.choice-check input').forEach(input => {
+    input.checked = (saved.selections || []).includes(input.value);
+  });
+  exercise.querySelectorAll('textarea').forEach(textarea => {
+    if (saved.answers && Object.prototype.hasOwnProperty.call(saved.answers, textarea.id)) {
+      textarea.value = saved.answers[textarea.id];
+    }
+  });
+}
+
+Object.keys(knowExerciseNames).forEach(restoreKnowExercise);
+
+document.querySelectorAll('[data-save-know]').forEach(button => {
+  button.addEventListener('click', () => {
+    const exerciseId = button.dataset.saveKnow;
+    const exercise = document.getElementById(exerciseId);
+    const answers = {};
+    exercise.querySelectorAll('textarea').forEach(textarea => {
+      answers[textarea.id] = textarea.value;
+    });
+    localStorage.setItem(`know-${exerciseId}`, JSON.stringify({
+      selections: getKnowSelections(exerciseId),
+      answers
+    }));
+    const status = button.nextElementSibling;
+    status.textContent = 'Вправу збережено на цьому пристрої';
+    setTimeout(() => { status.textContent = ''; }, 3000);
+  });
+});
+
+function renderKnowResults() {
+  const output = document.getElementById('know-results-output');
+  let hasContent = false;
+  let html = '';
+
+  Object.entries(knowExerciseNames).forEach(([exerciseId, title]) => {
+    const saved = JSON.parse(localStorage.getItem(`know-${exerciseId}`) || 'null');
+    if (!saved) return;
+    const selections = saved.selections || [];
+    const answers = saved.answers || {};
+    const answerValues = Object.values(answers).filter(value => value && value.trim());
+    if (!selections.length && !answerValues.length) return;
+
+    hasContent = true;
+    html += `<h5>${title}</h5>`;
+    if (selections.length) html += `<p><strong>Позначено:</strong> ${selections.map(value => escapeKnowHtml(value)).join(', ')}</p>`;
+    Object.entries(answers).forEach(([fieldId, value]) => {
+      if (!value || !value.trim()) return;
+      const label = document.querySelector(`label[for="${fieldId}"]`);
+      const labelText = label ? label.textContent.replace(/^\s+|\s+$/g, '').replace(/\n/g, ' ').trim() : fieldId;
+      html += `<p><strong>${escapeKnowHtml(labelText)}:</strong> ${escapeKnowHtml(value)}</p>`;
+    });
+  });
+
+  output.innerHTML = hasContent
+    ? html
+    : '<p>Поки немає збережених відповідей. Оберіть вправу, заповніть її та натисніть «Зберегти вправу».</p>';
+  output.classList.add('visible');
+  output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function escapeKnowHtml(value) {
+  const element = document.createElement('span');
+  element.textContent = value;
+  return element.innerHTML;
+}
+
+document.getElementById('show-know-results').addEventListener('click', renderKnowResults);
+document.getElementById('clear-know-results').addEventListener('click', () => {
+  if (!window.confirm('Очистити всі збережені відповіді у розділі «Пізнаю»?')) return;
+  Object.keys(knowExerciseNames).forEach(exerciseId => localStorage.removeItem(`know-${exerciseId}`));
+  document.querySelectorAll('#panel-know textarea').forEach(textarea => { textarea.value = ''; });
+  document.querySelectorAll('#panel-know .choice-chip.selected').forEach(chip => chip.classList.remove('selected'));
+  document.querySelectorAll('#panel-know .choice-check input').forEach(input => { input.checked = false; });
+  const output = document.getElementById('know-results-output');
+  output.innerHTML = '<p>Записи розділу «Пізнаю» очищено.</p>';
+  output.classList.add('visible');
+  showToast('Записи розділу очищено');
+});
+
 const toast = document.getElementById('toast');
 function showToast(message) {
   toast.textContent = message;

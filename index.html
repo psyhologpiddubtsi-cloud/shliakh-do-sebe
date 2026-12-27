@@ -69,20 +69,191 @@
 
       <div class="component-panels reveal">
         <article class="component-panel active" id="panel-know" role="tabpanel" aria-labelledby="tab-know" data-panel="know">
-          <div class="panel-copy">
-            <p class="card-kicker">Когнітивний компонент</p>
-            <h3>Пізнаю свої сильні сторони</h3>
-            <p>Самопізнання починається не з «хто я в цілому», а з уважності до дрібних фактів: що дається легко, що викликає цікавість, у чому я відчуваю себе собою.</p>
-            <div class="prompt">
-              <span>Міні-рефлексія</span>
-              <p>Назви три моменти цього місяця, коли ти відчував/відчувала себе впевнено.</p>
+          <div class="know-panel">
+            <header class="know-intro">
+              <p class="card-kicker">Когнітивний компонент</p>
+              <h3>Пізнаю себе</h3>
+              <p>Пізнання себе — це не пошук одного раз і назавжди «правильного» опису. Це уважне спостереження за власними здібностями, інтересами, цінностями, сильними сторонами та особливостями, які проявляються в реальному житті.</p>
+              <p>У воєнний час образ себе може змінюватися разом із обставинами. Твої відповіді не оцінюються: вони допомагають побачити, що важливо, що підтримує й до чого варто повернутися.</p>
+            </header>
+
+            <div class="know-exercise-nav" aria-label="Вправи розділу Пізнаю">
+              <button type="button" class="know-exercise-link active" data-exercise-link="strengths">Сильні сторони</button>
+              <button type="button" class="know-exercise-link" data-exercise-link="interests">Захоплення</button>
+              <button type="button" class="know-exercise-link" data-exercise-link="values">Цінності</button>
+              <button type="button" class="know-exercise-link" data-exercise-link="compass">Внутрішній компас</button>
+              <button type="button" class="know-exercise-link" data-exercise-link="future">Я через 5 років</button>
+              <button type="button" class="know-exercise-link" data-exercise-link="resources">Ресурси</button>
             </div>
-          </div>
-          <div class="reflection-card">
-            <label for="know-answer">Мої спостереження</label>
-            <textarea id="know-answer" rows="5" placeholder="Наприклад: я краще думаю, коли записую ідеї…"></textarea>
-            <button class="save-note" type="button" data-save="know-answer">Зберегти запис</button>
-            <span class="save-status" aria-live="polite"></span>
+
+            <div class="know-exercises">
+              <article class="know-exercise active" id="strengths" data-exercise>
+                <div class="exercise-heading">
+                  <span class="exercise-index">01</span>
+                  <div><p class="card-kicker">Вправа</p><h4>Мої сильні сторони</h4></div>
+                </div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> помітити здібності та якості, які вже допомагають тобі в навчанні, стосунках і повсякденних ситуаціях.</div>
+                  <p><strong>Інструкція:</strong> вибери якості, які тобі здаються близькими. Потім допиши приклад, коли ця якість справді допомагала.</p>
+                  <div class="choice-grid" data-choice-group="strengths">
+                    <button type="button" class="choice-chip" data-choice="Допитливість">Допитливість</button>
+                    <button type="button" class="choice-chip" data-choice="Відповідальність">Відповідальність</button>
+                    <button type="button" class="choice-chip" data-choice="Креативність">Креативність</button>
+                    <button type="button" class="choice-chip" data-choice="Терпеливість">Терпеливість</button>
+                    <button type="button" class="choice-chip" data-choice="Уміння слухати">Уміння слухати</button>
+                    <button type="button" class="choice-chip" data-choice="Сміливість">Сміливість</button>
+                    <button type="button" class="choice-chip" data-choice="Наполегливість">Наполегливість</button>
+                    <button type="button" class="choice-chip" data-choice="Емпатія">Емпатія</button>
+                  </div>
+                  <label class="know-field" for="strengths-example">Конкретний приклад
+                    <textarea id="strengths-example" rows="4" placeholder="Наприклад: я проявив/проявила терпеливість, коли допомагав/допомагала однокласнику розібратися з завданням…"></textarea>
+                  </label>
+                  <div class="know-reflection">
+                    <strong>Подумай наприкінці:</strong>
+                    <ul><li>Яка сильна сторона використовується тобою найчастіше?</li><li>Де вона приносить користь?</li><li>У якій ситуації тобі хотілося б застосовувати її більше?</li></ul>
+                  </div>
+                  <button type="button" class="know-save button button-primary" data-save-know="strengths">Зберегти вправу</button>
+                  <span class="know-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+
+              <article class="know-exercise" id="interests" data-exercise hidden>
+                <div class="exercise-heading"><span class="exercise-index">02</span><div><p class="card-kicker">Вправа</p><h4>Що мене захоплює?</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> відрізнити тимчасове бажання від того, що справді викликає стійкий інтерес і увагу.</div>
+                  <p><strong>Інструкція:</strong> познач галочками сфери або теми, які хочеться досліджувати. Потім коротко опиши, що саме в них тебе приваблює.</p>
+                  <div class="choice-grid" data-choice-group="interests">
+                    <label class="choice-check"><input type="checkbox" value="Люди і комунікація"><span>Люди і комунікація</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Наука і дослідження"><span>Наука і дослідження</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Технології"><span>Технології</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Мистецтво і дизайн"><span>Мистецтво і дизайн</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Природа"><span>Природа</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Підприємництво"><span>Підприємництво</span></label>
+                  </div>
+                  <label class="know-field" for="interests-answer">Що саме в обраних сферах мене захоплює?
+                    <textarea id="interests-answer" rows="4" placeholder="Наприклад, мене захоплює не просто малювати, а знаходити рішення, які роблять інформацію зрозумілішою…"></textarea>
+                  </label>
+                  <div class="know-reflection"><strong>Подумай наприкінці:</strong><ul><li>Чим ти був/була зайнятий/зайнята так, що забув/забула про час?</li><li>Яке питання пов’язане з цією темою хотілося б дослідити?</li><li>Який маленький експеримент можна провести цього місяця?</li></ul></div>
+                  <button type="button" class="know-save button button-primary" data-save-know="interests">Зберегти вправу</button><span class="know-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+
+              <article class="know-exercise" id="values" data-exercise hidden>
+                <div class="exercise-heading"><span class="exercise-index">03</span><div><p class="card-kicker">Вправа</p><h4>Мої цінності</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> визначити, які принципи важливі для тебе в реальному виборі та стосунках.</div>
+                  <p><strong>Інструкція:</strong> обери до п’яти цінностей, які хотів/хотіла б краще підтримувати в щоденних рішеннях.</p>
+                  <div class="choice-grid" data-choice-group="values" data-choice-limit="5">
+                    <button type="button" class="choice-chip" data-choice="Чесність">Чесність</button>
+                    <button type="button" class="choice-chip" data-choice="Відповідальність">Відповідальність</button>
+                    <button type="button" class="choice-chip" data-choice="Доброта">Доброта</button>
+                    <button type="button" class="choice-chip" data-choice="Свобода">Свобода</button>
+                    <button type="button" class="choice-chip" data-choice="Розвиток">Розвиток</button>
+                    <button type="button" class="choice-chip" data-choice="Справедливість">Справедливість</button>
+                    <button type="button" class="choice-chip" data-choice="Сім’я">Сім’я</button>
+                    <button type="button" class="choice-chip" data-choice="Творчість">Творчість</button>
+                    <button type="button" class="choice-chip" data-choice="Надійність">Надійність</button>
+                    <button type="button" class="choice-chip" data-choice="Самостійність">Самостійність</button>
+                  </div>
+                  <label class="know-field" for="values-answer">Коли ці цінності особливо відчутні в моєму житті?
+                    <textarea id="values-answer" rows="4" placeholder="Наприклад, цінність справедливості для мене важлива, коли потрібно підтримати людину, яку не слухають…"></textarea>
+                  </label>
+                  <div class="know-reflection"><strong>Подумай наприкінці:</strong><ul><li>Коли в житті ти відчував/відчувала розбіжність із важливою цінністю?</li><li>Що допомогло б дотримуватися неї бережніше для себе?</li><li>Яка цінність сьогодні потребує найменшого наступного кроку?</li></ul></div>
+                  <button type="button" class="know-save button button-primary" data-save-know="values">Зберегти вправу</button><span class="know-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+
+              <article class="know-exercise" id="compass" data-exercise hidden>
+                <div class="exercise-heading"><span class="exercise-index">04</span><div><p class="card-kicker">Вправа</p><h4>Мій внутрішній компас</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> зібрати короткі орієнтири для майбутніх виборів, спираючись на актуальні потреби та уподобання.</div>
+                  <p><strong>Інструкція:</strong> доповни чотири напрями. Не шукай ідеальної відповіді — запиши те, що відчувається найближчим зараз.</p>
+                  <div class="compass-fields">
+                    <label class="know-field" for="compass-meaning">Що дає моєму життю відчуття змісту?<textarea id="compass-meaning" rows="3"></textarea></label>
+                    <label class="know-field" for="compass-inspire">Що мене надихає або пробуджує цікавість?<textarea id="compass-inspire" rows="3"></textarea></label>
+                    <label class="know-field" for="compass-priority">Що для мене зараз найважливіше?<textarea id="compass-priority" rows="3"></textarea></label>
+                    <label class="know-field" for="compass-avoid">Що я хочу уникати або змінювати?<textarea id="compass-avoid" rows="3"></textarea></label>
+                  </div>
+                  <div class="know-reflection"><strong>Подумай наприкінці:</strong><ul><li>Чи узгоджуються мої відповіді між собою?</li><li>Який напрямок компаса потребує більше уваги?</li><li>Який перший крок зміцнить цей напрямок?</li></ul></div>
+                  <button type="button" class="know-save button button-primary" data-save-know="compass">Зберегти вправу</button><span class="know-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+
+              <article class="know-exercise" id="future" data-exercise hidden>
+                <div class="exercise-heading"><span class="exercise-index">05</span><div><p class="card-kicker">Вправа</p><h4>Я через 5 років</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> створити гнучкий образ бажаного майбутнього і помітити реальні кроки, які ведуть до нього.</div>
+                  <p><strong>Інструкція:</strong> уяви звичайний день через п’ять років. Опиши його максимально конкретно, не зобов’язуючи себе однією професією чи остаточним планом.</p>
+                  <div class="future-fields">
+                    <label class="know-field" for="future-day">Мій звичайний день<textarea id="future-day" rows="3" placeholder="Де я живу, чим зайнятий/зайнята, з ким проводжу час…"></textarea></label>
+                    <label class="know-field" for="future-feeling">Що я відчуваю в цьому житті?<textarea id="future-feeling" rows="3"></textarea></label>
+                    <label class="know-field" for="future-skills">Чим я вмію або навчаюся?<textarea id="future-skills" rows="3"></textarea></label>
+                    <label class="know-field" for="future-step">Який крок наближає до цього образу вже цього року?<textarea id="future-step" rows="3"></textarea></label>
+                  </div>
+                  <div class="know-reflection"><strong>Подумай наприкінці:</strong><ul><li>Що в цьому образі вже можливо підтримувати зараз?</li><li>Які частини цього бачення належать мені, а які — очікуванням інших?</li><li>Що можна змінити в образі через новий досвід?</li></ul></div>
+                  <button type="button" class="know-save button button-primary" data-save-know="future">Зберегти вправу</button><span class="know-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+
+              <article class="know-exercise" id="resources" data-exercise hidden>
+                <div class="exercise-heading"><span class="exercise-index">06</span><div><p class="card-kicker">Вправа</p><h4>Мої ресурси та можливості</h4></div></div>
+                <div class="exercise-details">
+                  <div class="exercise-goal"><strong>Мета:</strong> побачити підтримку, знання, навички й можливості, які вже є поруч або доступні для навчання.</div>
+                  <p><strong>Інструкція:</strong> познач ресурси, які тобі належать або на які ти можеш спиратися. Потім допиши ще один ресурс і який маленький крок він відкриває.</p>
+                  <div class="choice-grid" data-choice-group="resources">
+                    <label class="choice-check"><input type="checkbox" value="Підтримка близької людини"><span>Підтримка близької людини</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Доступ до бібліотеки чи інтернету"><span>Бібліотека або інтернет</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Навичка або знання"><span>Навичка або знання</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Шкільна можливість"><span>Шкільна можливість</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Громадська ініціатива"><span>Громадська ініціатива</span></label>
+                    <label class="choice-check"><input type="checkbox" value="Час для навчання"><span>Час для навчання</span></label>
+                  </div>
+                  <label class="know-field" for="resources-answer">Мій ресурс і можливість, яку він відкриває
+                    <textarea id="resources-answer" rows="4" placeholder="Наприклад, я можу попросити педагога показати приклад добре виконаного проєкту і спробувати повторити його за допомогою…"></textarea>
+                  </label>
+                  <div class="know-reflection"><strong>Подумай наприкінці:</strong><ul><li>Який ресурс недооцінений у твоїй ситуації?</li><li>До кого або куди можна звернутися за підтримкою?</li><li>Який наступний крок можна зробити без перевантаження?</li></ul></div>
+                  <button type="button" class="know-save button button-primary" data-save-know="resources">Зберегти вправу</button><span class="know-save-status" aria-live="polite"></span>
+                </div>
+              </article>
+            </div>
+
+            <div class="know-support-grid">
+              <aside class="psychologist-advice">
+                <p class="card-kicker">Поради психолога</p>
+                <h4>Самопізнання — це процес спостереження</h4>
+                <ul>
+                  <li>Обирайте одну вправу за раз і не вимагайте від себе миттєвої впевненості.</li>
+                  <li>Підтверджуйте висновки прикладами з життя, а не лише відчуттям «маю бути таким».</li>
+                  <li>Звертайте увагу на контекст: здібності можуть проявлятися по-різному в стресі, у спокої й у різних ролях.</li>
+                  <li>Уявіть відповіді як гіпотези для перевірки через досвід, а не як остаточні ярлики.</li>
+                  <li>Якщо тема викликає сильний дискомфорт, зупиніть вправу й зверніться до довіреного дорослого або фахівця.</li>
+                </ul>
+              </aside>
+              <aside class="adults-advice">
+                <p class="card-kicker">Для батьків і педагогів</p>
+                <h4>Допомагайте досліджувати, а не призначати роль</h4>
+                <ul>
+                  <li>Починайте з запитань: «Що тобі хочеться спробувати?», «Що підтримує в цьому?».</li>
+                  <li>Не порівнюйте підлітка з братом, однокласником, ідеалом чи «успішною версією себе».</li>
+                  <li>Не називайте захоплення марною справою — разом шукайте безпечні способи перевірити інтерес.</li>
+                  <li>Слухайте довше, ніж одразу радите. Надавайте вибір і бережіть конфіденційність записів.</li>
+                  <li>Заохочуйте експеримент і помітайте зусилля, навіть якщо результат не відповідає очікуванням дорослого.</li>
+                </ul>
+              </aside>
+            </div>
+
+            <section class="know-results" aria-labelledby="know-results-title">
+              <div>
+                <p class="card-kicker">Мій результат</p>
+                <h4 id="know-results-title">Зібрати мої відповіді</h4>
+                <p>Усі записи зберігаються лише в цьому браузері на цьому пристрої. Ти можеш повернутися до них пізніше.</p>
+              </div>
+              <div class="know-result-actions">
+                <button type="button" class="button button-primary" id="show-know-results">Показати мої відповіді</button>
+                <button type="button" class="text-action" id="clear-know-results">Очистити записи розділу</button>
+              </div>
+              <div class="know-results-output" id="know-results-output" aria-live="polite"></div>
+            </section>
           </div>
         </article>
 
